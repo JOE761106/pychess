@@ -26,18 +26,17 @@ class main:
     def main_loop(self):
         import pygame
         pygame.init()
-        ###sets the size of screen 1080 pixels of width (X) and 800 pixels of hight (y)
+      
         screen = pygame.display.set_mode((800 ,800  ))
         run = True
         ####
 
         while run:
-            #### -----------------------------#################
+         
             for event in pygame.event.get():
                 if event.type ==pygame.QUIT:
                     run = False
-            ####---  ^handles event when user clicks on x button to close the screen----------#######
-            
+         
             board = pygame.image.load("chess_board.png") #loads the image 'board.png'
             board = pygame.transform.scale(board, (800, 800))# sets the size of board.png
             
@@ -131,31 +130,58 @@ class main:
             icon = pygame.image.load('black_rook.png')#sets icon on window
             pygame.display.set_icon(icon)
         
-            lines_end_dict = {"a_end" : 135 ,"b_end" : 270 , "c_end" :405 , "d_end" : 540 , "e_end" :675  , "f_end" : 810 ,"g_end" : 945 , "h_end" : 1080}
+          
         
-            lines_start_dict = {"a_start" : 1 ,"b_start" : 136 , "c_start" :271 , "d_start" : 406 , "e_start" : 541 , "f_start" : 676 ,"g_start" : 810 , "h_start" : 946 }
-            rows_start_dict = {"1_start" : 1 ,"2_start" : 100 , "c_start" :200 , "d_start" : 300 , "e_start" : 400 , "f_start" : 500 ,"g_start" : 600 , "h_start" : 700 }
-            rows_end_dict = {"1_end" : 1 ,"2_end" : 100 , "c_end" :200 , "d_end" : 300 , "e_end" : 400 , "f_end" : 500 ,"g_end" : 600 , "h_end" : 800 }
+            lines_start_dict = {
+                "8_start": 1,
+                "7_start": 100,
+                "6_start": 200,
+                "5_start": 300,
+                "4_start": 400,
+                "3_start": 500,
+                "2_start": 600,
+                "1_start": 700,
+            }
+            rows_start_dict = {
+                "a_start": 0,
+                "b_start": 100,
+                "c_start": 200,
+                "d_start": 300,
+                "e_start": 400,
+                "f_start": 500,
+                "g_start": 600,
+                "h_start": 700,
+            }
+
+           
             
             
             mouse_x_pos = 0
             mouse_y_pos = 0
+            complete_y_pos = 0
+            complete_x_pos = 0
+            x_string = "" 
+            y_string = ""
             if event.type ==pygame.MOUSEBUTTONDOWN:
                 mouse_x_pos = pygame.mouse.get_pos()[0]
                 mouse_y_pos = pygame.mouse.get_pos()[1]
-                screen.blit(white_knight , (mouse_x_pos , mouse_y_pos))
-            complete_y_pos = mouse_y_pos-(mouse_y_pos%100)
-            complete_x_pos = mouse_x_pos-(mouse_x_pos%100)
-            if complete_x_pos != 0:
-                print(complete_y_pos)
-                print(complete_x_pos)
+                complete_y_pos = mouse_y_pos-(mouse_y_pos%100)
+                complete_x_pos = mouse_x_pos-(mouse_x_pos%100)
+                print(complete_x_pos , complete_y_pos)
+            
                 
                 
-            if complete_x_pos in rows_start_dict.values() or complete_x_pos in lines_start_dict.values():
-                print("hello")
-            
-            
-            
+                if complete_y_pos in rows_start_dict.values() or complete_x_pos in lines_start_dict.values():
+                    for key, value in rows_start_dict.items():
+                        if value == complete_x_pos:
+                            x_string =key[0:1]
+                    for key, value in lines_start_dict.items():
+                        if value == complete_y_pos:
+                            y_string = key[0:1]
+                              
+                
+                print(f"line - {x_string} , row - {y_string}")
+                
             
             
             
